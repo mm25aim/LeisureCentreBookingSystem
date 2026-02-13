@@ -1,0 +1,9 @@
+/out/
+/bin/
+/target/
+*.class
+*.jar
+*.log
+.idea/
+.vscode/
+build/
