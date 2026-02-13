@@ -3,15 +3,7 @@ package leisure;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * Core business logic for FLC booking management.
- * - No external DB required (in-memory lists).
- * - Capacity per lesson is 4.
- * - Members cannot make duplicate bookings for same lesson.
- * - Members cannot have time conflicts (same weekend + day + slot).
- * - Booking can be changed/cancelled before attending.
- * - Reviews only created when attending.
- */
+
 public class BookingSystem {
 
     private final Map<Integer, Member> membersById = new LinkedHashMap<>();
@@ -37,11 +29,7 @@ public class BookingSystem {
         }
     }
 
-    /**
-     * Creates 8 weekends (48 lessons) across 2 months.
-     * Month 5 => weekends 1-4, Month 6 => weekends 5-8.
-     * 6 lessons each weekend (Sat/Sun x Morning/Afternoon/Evening).
-     */
+
     private void seedTimetableForTwoMonths() {
         // Prices fixed per exercise across all times
         Map<String, Integer> priceByExercise = new LinkedHashMap<>();
@@ -188,10 +176,7 @@ public class BookingSystem {
         return false;
     }
 
-    /**
-     * Books a lesson for the member.
-     * @return bookingId if successful, empty if unsuccessful.
-     */
+
     public Optional<Integer> bookLesson(int memberId, int lessonId) {
         Member m = membersById.get(memberId);
         Lesson lesson = lessonsById.get(lessonId);
@@ -207,9 +192,7 @@ public class BookingSystem {
         return Optional.of(booking.getId());
     }
 
-    /**
-     * Change an existing booking to a new lesson (keeps booking ID).
-     */
+
     public boolean changeBooking(int bookingId, int newLessonId) {
         Booking booking = bookingsById.get(bookingId);
         Lesson newLesson = lessonsById.get(newLessonId);
@@ -254,7 +237,6 @@ public class BookingSystem {
         return true;
     }
 
-    // ------------------ Reports ------------------
 
     public double getAverageRatingForLesson(int lessonId, int month) {
         List<Review> rs = reviews.stream()
@@ -274,7 +256,7 @@ public class BookingSystem {
     }
 
     public void printMonthlyLessonReport(int month) {
-        System.out.println("\n===== Monthly Lesson Report (Month " + month + ") =====");
+        System.out.println("\n=== Monthly Lesson Report (Month " + month + ") ===");
         List<Lesson> lessonsInMonth = lessonsById.values().stream()
                 .filter(l -> l.getMonth() == month)
                 .sorted(Comparator.comparingInt(Lesson::getWeekendIndex)
@@ -323,5 +305,7 @@ public class BookingSystem {
         }
 
         System.out.println("\nChampion exercise type: " + champion + " (£" + max + ")");
+        System.out.println("===== End of Report =====");
+
     }
 }
