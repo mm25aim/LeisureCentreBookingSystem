@@ -3,6 +3,7 @@ package leisure;
 import java.util.Objects;
 
 public class Lesson {
+    private static final int MAX_CAPACITY = 4;
     private final int id;
     private final String exercise; // e.g. Yoga
     private final int month;       // e.g. 5 or 6
@@ -36,7 +37,7 @@ public class Lesson {
         this.day = Objects.requireNonNull(day);
         this.timeSlot = Objects.requireNonNull(timeSlot);
         this.price = price;
-        this.capacity = capacity;
+        this.capacity = MAX_CAPACITY;
         this.bookedCount = 0;
     }
 
