@@ -100,6 +100,14 @@ public class MainApp {
 
         }
     }
+    private static String readNonEmptyString(String prompt) {
+        while (true) {
+            String s = readLine(prompt).trim();
+            if (!s.isEmpty()) return s;
+            System.out.println("Input cannot be empty. Try again.");
+        }
+    }
+
 
     private static void handleChangeOrCancel(BookingSystem system) {
         int bookingId = readInt("Enter booking ID: ");
@@ -134,7 +142,7 @@ public class MainApp {
             return;
         }
 
-        String reviewText = readLine("Write a short review: ");
+        String reviewText = readNonEmptyString("Write a short review: ");
         int rating = readInt("Rating (1-5): ");
         try {
             boolean ok = system.attendLesson(bookingId, reviewText, rating);
