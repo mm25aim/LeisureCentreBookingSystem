@@ -8,7 +8,10 @@ public class Review {
     private final int rating; // 1..5
 
     public Review(int bookingId, int lessonId, int memberId, String text, int rating) {
-        if (rating < 1 || rating > 5) throw new IllegalArgumentException("Rating must be 1-5");
+        if (rating < 1 || rating > 5) {
+            throw new IllegalArgumentException("Rating must be between 1 and 5.");
+        }
+
         this.bookingId = bookingId;
         this.lessonId = lessonId;
         this.memberId = memberId;
