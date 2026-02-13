@@ -96,7 +96,8 @@ public class MainApp {
         if (bookingId.isPresent()) {
             System.out.println("Booking successful! Your booking ID is: " + bookingId.get());
         } else {
-            System.out.println("Booking unsuccessful (duplicate, time conflict, full, or invalid IDs).");
+            System.out.println("Booking failed: lesson full / duplicate booking / time conflict / invalid IDs.");
+
         }
     }
 
